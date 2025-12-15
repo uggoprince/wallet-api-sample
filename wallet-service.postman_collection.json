@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "Wallet Service API",
+    "description": "Complete API collection for the Wallet Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Wallets",
+      "item": [
+        {
+          "name": "Create Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"USD\",\n  \"initialBalance\": 100\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/wallets",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wallets"
+              ]
+            },
+            "description": "Create a new wallet with optional currency and initial balance"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Wallets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wallets",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wallets"
+              ]
+            },
+            "description": "Retrieve all wallets in the system"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Wallet by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wallets/{{wallet_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wallets",
+                "{{wallet_id}}"
+              ]
+            },
+            "description": "Retrieve a specific wallet by its ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Wallet Details with History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wallets/{{wallet_id}}/details",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wallets",
+                "{{wallet_id}}",
+                "details"
+              ]
+            },
+            "description": "Retrieve wallet information along with complete transaction history"
+          },
+          "response": []
+        },
+        {
+          "name": "Fund Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 50,\n  \"idempotencyKey\": \"fund-wallet-{{$timestamp}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/wallets/{{wallet_id}}/fund",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wallets",
+                "{{wallet_id}}",
+                "fund"
+              ]
+            },
+            "description": "Add funds to a wallet with optional idempotency key"
+          },
+          "response": []
+        },
+        {
+          "name": "Transfer Between Wallets",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"toWalletId\": \"{{recipient_wallet_id}}\",\n  \"amount\": 25,\n  \"idempotencyKey\": \"transfer-{{$timestamp}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/wallets/{{wallet_id}}/transfer",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "wallets",
+                "{{wallet_id}}",
+                "transfer"
+              ]
+            },
+            "description": "Transfer funds from one wallet to another with optional idempotency key"
+          },
+          "response": []
+        }
+      ],
+      "description": "Wallet management endpoints"
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "wallet_id",
+      "value": "",
+      "type": "string",
+      "description": "The ID of the wallet to perform operations on"
+    },
+    {
+      "key": "recipient_wallet_id",
+      "value": "",
+      "type": "string",
+      "description": "The ID of the recipient wallet for transfers"
+    }
+  ]
+}
